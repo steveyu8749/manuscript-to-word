@@ -1,0 +1,4 @@
+interface:
+  display_name: "论文手稿誊写"
+  short_description: "将 Markdown 手稿指定章节誊写到已有 Word 论文，保留样式和原图尺寸"
+  default_prompt: "使用 $manuscript-to-word 将指定章节誊写到当前 Word 论文中。"
