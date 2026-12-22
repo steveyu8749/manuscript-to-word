@@ -23,4 +23,6 @@ git clone https://github.com/steveyu8749/manuscript-to-word.git "$HOME/.agents/s
 uv run scripts/mathtype.py equations.txt equations.docx
 ```
 
-每行一条 LaTeX，不带定界符或编号。脚本在独立 Word 实例里生成新文件，校验对象类型和主字号，拒绝覆盖已有文件。若无法自动定位字号预置，可用 `--prefs` 指定本机 `Times+Symbol 10.eqp` 的路径。
+输入文件只放公式。可以每行写一条 LaTeX，也可以直接粘贴 `$$...$$` 或 `\[...\]` 包裹的多行公式。末尾的 `\tag{...}` 会被移除，编号按目标 Word 的排版另加。为避免乱码，脚本会转换 `×`、`±`、`α` 等常用符号。遇到未支持的非 ASCII 字符时会提示行号，请用相应的 LaTeX 写法替换。
+
+脚本在独立 Word 实例里生成新文件，不覆盖已有文件。它会逐条核对输入顺序、嵌入对象、调字号前后的公式数据和 10 pt 主字号。请对照原稿复核数学含义和最终排版。若无法自动定位字号预置，可用 `--prefs` 指定本机 `Times+Symbol 10.eqp` 的路径。
